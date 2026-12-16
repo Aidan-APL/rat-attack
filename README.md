@@ -47,13 +47,3 @@ python3 tools/build.py
 
 ### Android signing (so updates install over each other)
 
-Without signing secrets, each build uses a temporary debug key, and Android won't install an update over a version signed with a different key. To fix that, add these repository secrets (**Settings › Secrets and variables › Actions**):
-
-| Secret | Value |
-|---|---|
-| `KEYSTORE_BASE64` | Your keystore file, base64-encoded (`base64 -i release.jks`) |
-| `KEYSTORE_PASSWORD` | The keystore password |
-| `KEY_ALIAS` | The key alias |
-| `KEY_PASSWORD` | The key password |
-
-The secrets are set up: every build since 1.0.3 is signed with the Rat-Attack release key, so updates install over the previous version.
