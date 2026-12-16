@@ -56,4 +56,4 @@ Without signing secrets, each build uses a temporary debug key, and Android won'
 | `KEY_ALIAS` | The key alias |
 | `KEY_PASSWORD` | The key password |
 
-You can reuse the same keystore as Work Cal.
+The secrets are set up: every build since 1.0.3 is signed with the Rat-Attack release key, so updates install over the previous version.
