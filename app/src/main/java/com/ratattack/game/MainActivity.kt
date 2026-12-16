@@ -42,6 +42,7 @@ class MainActivity : Activity() {
             settings.domStorageEnabled = true
             settings.mediaPlaybackRequiresUserGesture = false
             settings.setSupportZoom(false)
+            settings.textZoom = 100
             addJavascriptInterface(Haptics(this@MainActivity), "AndroidHaptic")
             webViewClient = object : WebViewClientCompat() {
                 override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse? =
