@@ -1,0 +1,17 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+*.jks
+*.keystore
+captures/
+.cxx/
+
+# iOS / Xcode
+xcuserdata/
+ios/build/
+DerivedData/
+*.ipa
+*.xcuserstate

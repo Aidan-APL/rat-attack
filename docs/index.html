@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rat-Attack – robots vs rats</title>
+<meta name="description" content="Rat-Attack is a top-down roguelite where a little robot clears rats out of the house. Free for Android and iPhone, or play it in your browser.">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
+<meta property="og:title" content="Rat-Attack">
+<meta property="og:description" content="Robots vs rats. A top-down roguelite for Android, iPhone and the web.">
+<meta property="og:image" content="images/screen-play.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0B0810;
+    --card: #17121F;
+    --line: #2A2236;
+    --text: #F2EEF7;
+    --muted: #A39AB2;
+    --lime: #C6F24E;
+    --on-lime: #16111D;
+    --orange: #FFB347;
+    --pink: #FF5AD1;
+    --blue: #5EC8FF;
+    --myth: #FF2A6A;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: Inter, system-ui, -apple-system, sans-serif; line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--lime); }
+  a:hover { color: #DBFF7A; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .pixel { font-family: "Press Start 2P", monospace; letter-spacing: 0.02em; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; gap: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); font-size: 14px; }
+  .brand img { width: 40px; height: 40px; border-radius: 10px; }
+  nav.links { display: flex; gap: 20px; flex-wrap: wrap; }
+  nav.links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 15px; }
+  nav.links a:hover { color: var(--text); }
+
+  .hero { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding: 40px 0 72px; }
+  .hero-copy { flex: 1 1 380px; min-width: 0; }
+  .hero-copy img.icon { width: 104px; height: 104px; border-radius: 24px; display: block; margin-bottom: 24px; box-shadow: 0 12px 40px rgba(198,242,78,.18); }
+  h1 { font-size: clamp(30px, 4.6vw, 52px); line-height: 1.2; margin: 0 0 20px; font-weight: 400; }
+  h1 .a { color: var(--lime); } h1 .b { color: var(--orange); }
+  .lead { font-size: 19px; color: #D2CBDD; max-width: 38ch; margin: 0 0 28px; }
+  .buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 26px; font-weight: 700; font-size: 16px; text-decoration: none; }
+  .btn svg { width: 20px; height: 20px; fill: currentColor; }
+  .btn.primary { background: var(--lime); color: var(--on-lime); }
+  .btn.primary:hover { background: #D6FF6A; color: var(--on-lime); }
+  .btn.secondary { background: var(--card); color: var(--text); border: 1px solid var(--line); }
+  .btn.secondary:hover { border-color: var(--lime); color: var(--text); }
+  .btn.play { background: var(--orange); color: #241406; }
+  .btn.play:hover { background: #FFC56E; color: #241406; }
+  .small-print { color: var(--muted); font-size: 14px; margin: 14px 0 0; }
+  .hero-shot { flex: 1 1 560px; min-width: 0; }
+
+  /* landscape phone frame */
+  .phone { position: relative; width: 100%; padding: 2.2% 2.6%; border-radius: 7% / 15%; background: #050407;
+    box-shadow: 0 0 0 2px #3A3046, 0 0 0 4px #15111B, 0 30px 80px rgba(0,0,0,.65); }
+  .phone img { display: block; width: 100%; border-radius: 4.5% / 9.6%; aspect-ratio: 1920 / 888; object-fit: cover; }
+  .phone::before { content: ""; position: absolute; left: 1.1%; top: 50%; transform: translateY(-50%); width: .9%; aspect-ratio: 1; border-radius: 50%; background: #111; box-shadow: 0 0 0 2px #0a0a0a; }
+
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(20px, 2.8vw, 28px); line-height: 1.4; margin: 0 0 16px; font-weight: 400; }
+  .section-lead { color: var(--muted); font-size: 18px; max-width: 62ch; margin: 0 0 40px; }
+
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 8px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 16px; text-align: center; }
+  .stat b { display: block; font-family: "Press Start 2P", monospace; font-weight: 400; font-size: 22px; color: var(--lime); margin-bottom: 10px; }
+  .stat span { color: var(--muted); font-size: 14px; font-weight: 600; }
+
+  .feature { display: flex; flex-wrap: wrap; align-items: center; gap: 48px; padding: 36px 0; }
+  .feature.flip { flex-direction: row-reverse; }
+  .feature-copy { flex: 1 1 340px; min-width: 0; }
+  .feature-shot { flex: 1 1 520px; min-width: 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; border-radius: 8px; padding: 5px 10px; margin-bottom: 14px; }
+  .t-lime { color: var(--lime); background: #2A3410; } .t-orange { color: var(--orange); background: #3A2610; }
+  .t-pink { color: var(--pink); background: #3A1232; } .t-blue { color: var(--blue); background: #102A3A; } .t-myth { color: #FF6A96; background: #3A0E1C; }
+  .feature h3 { font-size: 26px; margin: 0 0 12px; line-height: 1.25; letter-spacing: -.01em; }
+  .feature p { color: #D2CBDD; font-size: 17px; margin: 0 0 14px; }
+  .feature ul { margin: 0; padding-left: 20px; color: #D2CBDD; }
+  .feature li { margin-bottom: 6px; }
+
+  .rar { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
+  .rar span { font-size: 12px; font-weight: 800; letter-spacing: .05em; padding: 5px 10px; border-radius: 8px; color: #16111D; }
+  .myth { background: linear-gradient(90deg, #FF2A6A, #FFB347, #FF2A6A); background-size: 200% 100%; animation: shimmer 2.4s linear infinite; }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+  .card h3 { margin: 0 0 8px; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); }
+  .card .ic { font-size: 28px; margin-bottom: 10px; display: block; }
+
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 28px; }
+  .gallery figure { margin: 0; }
+  .gallery figcaption { color: var(--muted); font-size: 14px; text-align: center; margin-top: 12px; }
+
+  .install { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .install .card h3 { font-size: 21px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+  .install .card h3 svg { width: 24px; height: 24px; fill: var(--lime); }
+  ol.steps { counter-reset: step; list-style: none; padding: 0; margin: 0 0 20px; display: grid; gap: 14px; }
+  ol.steps li { counter-increment: step; display: flex; gap: 14px; align-items: flex-start; color: #D2CBDD; }
+  ol.steps li::before { content: counter(step); flex: 0 0 30px; height: 30px; border-radius: 50%; background: #2A3410; color: var(--lime); font-weight: 800; display: grid; place-items: center; font-size: 14px; }
+
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin-bottom: 12px; }
+  summary { cursor: pointer; font-weight: 700; font-size: 17px; }
+  details p { color: #D2CBDD; margin: 12px 0 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 48px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+
+  @media (max-width: 640px) {
+    .hero { padding-top: 16px; gap: 32px; }
+    nav.links { gap: 14px; }
+    .btn { flex: 1 1 100%; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand pixel" href="#"><img src="images/icon.png" alt="">RAT-ATTACK</a>
+    <nav class="links">
+      <a href="#features">Features</a>
+      <a href="#screens">Screenshots</a>
+      <a href="#install">Install</a>
+      <a href="play/">Play online</a>
+      <a href="https://github.com/Aidan-APL/rat-attack">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="hero-copy">
+      <img class="icon" src="images/icon.png" alt="Rat-Attack app icon">
+      <h1 class="pixel"><span class="a">RAT-</span><span class="b">ATTACK</span></h1>
+      <p class="lead">The house is full of rats. You're a small robot with a spray gun. Clear every room, pick your door, beat the bosses and build the robot of your dreams.</p>
+      <div class="buttons">
+        <a class="btn primary" href="https://github.com/Aidan-APL/rat-attack/releases/latest/download/RatAttack.apk">
+          <svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+          Download for Android</a>
+        <a class="btn secondary" href="https://github.com/Aidan-APL/rat-attack/releases/latest/download/RatAttack.ipa">
+          <svg viewBox="0 0 24 24"><path d="M16.37 1.43c0 1.14-.42 2.2-1.25 3.06-.99 1.02-2.18 1.6-3.47 1.5-.02-.13-.03-.27-.03-.42 0-1.09.48-2.26 1.32-3.15.42-.45.96-.82 1.6-1.12.64-.29 1.24-.45 1.81-.48.02.2.02.4.02.61zM20.6 17.3c-.33.77-.73 1.47-1.18 2.12-.62.88-1.13 1.49-1.52 1.83-.61.56-1.26.85-1.95.86-.5 0-1.1-.14-1.8-.43-.7-.28-1.35-.42-1.94-.42-.62 0-1.28.14-1.99.42-.71.29-1.28.44-1.72.45-.66.03-1.32-.26-1.98-.88-.42-.37-.95-1-1.58-1.91-.68-.96-1.24-2.08-1.68-3.35-.47-1.37-.71-2.7-.71-3.99 0-1.48.32-2.75.96-3.82.5-.86 1.17-1.53 2-2.03a5.4 5.4 0 0 1 2.71-.77c.53 0 1.23.17 2.1.49.86.32 1.42.49 1.66.49.18 0 .8-.19 1.85-.57.99-.36 1.83-.51 2.52-.45 1.86.15 3.26.88 4.19 2.21-1.66 1.01-2.49 2.42-2.47 4.23.02 1.41.53 2.58 1.53 3.51.45.43.96.76 1.52 1-.12.36-.25.7-.39 1.04z"/></svg>
+          Download for iPhone</a>
+        <a class="btn play" href="play/">▶ Play in your browser</a>
+      </div>
+      <p class="small-print">Free. Sideload on Android with the APK, or on iPhone with Sideloadly or AltStore. <a href="#install">How to install</a></p>
+    </div>
+    <div class="hero-shot">
+      <div class="phone"><img src="images/screen-play.jpg" alt="Gameplay in the Toy Room: the robot sprays rats while a toy train runs round the track"></div>
+    </div>
+  </div>
+</div>
+
+<section id="features">
+  <div class="wrap">
+    <h2 class="pixel">What's inside</h2>
+    <p class="section-lead">A top-down twin-stick roguelite: left thumb moves, right thumb aims. Every run is different, with new rooms, upgrades and surprises.</p>
+    <div class="stats">
+      <div class="stat"><b>16</b><span>Rooms</span></div>
+      <div class="stat"><b>16</b><span>Rat types</span></div>
+      <div class="stat"><b>7</b><span>Bosses</span></div>
+      <div class="stat"><b>10</b><span>Weapons</span></div>
+      <div class="stat"><b>16</b><span>Robots</span></div>
+      <div class="stat"><b>21</b><span>Pets</span></div>
+      <div class="stat"><b>124</b><span>Cosmetics</span></div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-copy">
+        <span class="tag t-lime">Rooms &amp; rats</span>
+        <h3>Sixteen rooms, each with its own twist</h3>
+        <p>Start in the bedroom and fight your way through the kitchen, sewer, arcade and beyond. After every room you choose your next door, and each door comes with a perk.</p>
+        <ul>
+          <li><span>Conveyor belts in the Cheese Factory, slippery ice in the Freezer and a rat-flattening toy train in the Toy Room</span></li>
+          <li><span>Tesla coils in the Mad Lab that zap rats for you</span></li>
+          <li><span>Medic rats that heal, armoured rats, mirror rats that bounce your shots back, and very rare rainbow rats</span></li>
+          <li><span>Random events: stampedes, blackouts, golden rats and supply drops</span></li>
+        </ul>
+      </div>
+      <div class="feature-shot"><div class="phone"><img src="images/screen-lab.jpg" alt="The Mad Lab with bubbling tanks and Tesla coils"></div></div>
+    </div>
+
+    <div class="feature flip">
+      <div class="feature-copy">
+        <span class="tag t-pink">Bosses</span>
+        <h3>Seven bosses that fight back</h3>
+        <p>The Rat King, Mecha-Rat, Rat Wizard, Plague Mother, Big Chomper, Sewer Croc and the Robo-Vac Rat. Get one to half health and it becomes <b>enraged</b>: faster, angrier, and attacking more often.</p>
+        <p>Choose <b>Normal</b>, <b>Hard</b> or <b>Nightmare</b>. Harder modes pay out up to 2.25× bolts.</p>
+      </div>
+      <div class="feature-shot"><div class="phone"><img src="images/screen-boss.jpg" alt="An enraged Rat King boss fight in the Cheese Factory"></div></div>
+    </div>
+
+    <div class="feature">
+      <div class="feature-copy">
+        <span class="tag t-myth">Cases</span>
+        <h3>Open cases. Chase the Mythicals.</h3>
+        <p>Spend the scrap you collect on six kinds of case: Standard, Premium, Pet, Skin, Style and FX. Each one rolls with a full opening animation, and you can open five at once or use keys you win from bosses.</p>
+        <div class="rar">
+          <span style="background:#B8C0C8">COMMON</span><span style="background:#4AE88A">UNCOMMON</span><span style="background:#4A9AFF">RARE</span><span style="background:#C058FF">EPIC</span><span style="background:#FFD23F">SUPER EPIC</span><span class="myth">MYTHICAL</span>
+        </div>
+        <p class="small-print">Every case has a Mythical to find, and 1 in 100 robots comes out shiny. Tap “See items” to see every item and its exact chance.</p>
+      </div>
+      <div class="feature-shot"><div class="phone"><img src="images/screen-case.jpg" alt="A Mythical item revealed from a case"></div></div>
+    </div>
+
+    <div class="feature flip">
+      <div class="feature-copy">
+        <span class="tag t-blue">Robots &amp; looks</span>
+        <h3>Collect robots, pets and outfits</h3>
+        <p>Every robot plays differently, from speedy Zippy to the golden Exterminator and the Mythical Omega. Bring a pet along: a frog, a UFO, a baby T-rex, a cosmic dragon and more, each with its own way of helping.</p>
+        <ul>
+          <li><span>Paints, hats, spray colours, trails and weapon skins</span></li>
+          <li><span>Skill trees, weapon upgrades and upgrade combos</span></li>
+          <li><span>A daily challenge with the same rules for everyone</span></li>
+        </ul>
+      </div>
+      <div class="feature-shot"><div class="phone"><img src="images/screen-robots.jpg" alt="The robots screen showing Volt, Disco, Mecha-Cat, Exterminator and Nova"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2 class="pixel">Screenshots</h2>
+    <p class="section-lead">Taken from the game, in landscape just like on your phone.</p>
+    <div class="gallery">
+      <figure><div class="phone"><img loading="lazy" src="images/screen-title.jpg" alt="Title screen"></div><figcaption>Title screen</figcaption></figure>
+      <figure><div class="phone"><img loading="lazy" src="images/screen-difficulty.jpg" alt="Choose difficulty"></div><figcaption>Normal, Hard or Nightmare</figcaption></figure>
+      <figure><div class="phone"><img loading="lazy" src="images/screen-cases.jpg" alt="Robo cases"></div><figcaption>Six kinds of case</figcaption></figure>
+      <figure><div class="phone"><img loading="lazy" src="images/screen-play.jpg" alt="Toy Room gameplay"></div><figcaption>The Toy Room</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2 class="pixel">Install</h2>
+    <p class="section-lead">Rat-Attack isn't in the app stores. Download it here and install it yourself: it takes about a minute.</p>
+    <div class="install">
+      <div class="card">
+        <h3><svg viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>Android</h3>
+        <ol class="steps">
+          <li><span>On your phone, tap <b>Download for Android</b> to get <b>RatAttack.apk</b>.</span></li>
+          <li><span>Open the file from your notifications or Downloads.</span></li>
+          <li><span>If Android asks, allow your browser to <b>install unknown apps</b>, then go back and tap <b>Install</b>.</span></li>
+          <li><span>Open Rat-Attack and turn your phone sideways.</span></li>
+        </ol>
+        <a class="btn primary" href="https://github.com/Aidan-APL/rat-attack/releases/latest/download/RatAttack.apk">Download RatAttack.apk</a>
+      </div>
+      <div class="card">
+        <h3><svg viewBox="0 0 24 24"><path d="M16.37 1.43c0 1.14-.42 2.2-1.25 3.06-.99 1.02-2.18 1.6-3.47 1.5-.02-.13-.03-.27-.03-.42 0-1.09.48-2.26 1.32-3.15.42-.45.96-.82 1.6-1.12.64-.29 1.24-.45 1.81-.48.02.2.02.4.02.61zM20.6 17.3c-.33.77-.73 1.47-1.18 2.12-.62.88-1.13 1.49-1.52 1.83-.61.56-1.26.85-1.95.86-.5 0-1.1-.14-1.8-.43-.7-.28-1.35-.42-1.94-.42-.62 0-1.28.14-1.99.42-.71.29-1.28.44-1.72.45-.66.03-1.32-.26-1.98-.88-.42-.37-.95-1-1.58-1.91-.68-.96-1.24-2.08-1.68-3.35-.47-1.37-.71-2.7-.71-3.99 0-1.48.32-2.75.96-3.82.5-.86 1.17-1.53 2-2.03a5.4 5.4 0 0 1 2.71-.77c.53 0 1.23.17 2.1.49.86.32 1.42.49 1.66.49.18 0 .8-.19 1.85-.57.99-.36 1.83-.51 2.52-.45 1.86.15 3.26.88 4.19 2.21-1.66 1.01-2.49 2.42-2.47 4.23.02 1.41.53 2.58 1.53 3.51.45.43.96.76 1.52 1-.12.36-.25.7-.39 1.04z"/></svg>iPhone</h3>
+        <ol class="steps">
+          <li><span>On your computer, download <b>RatAttack.ipa</b>.</span></li>
+          <li><span>Install it with <a href="https://sideloadly.io">Sideloadly</a> or <a href="https://altstore.io">AltStore</a>, signing in with your own Apple ID.</span></li>
+          <li><span>On the iPhone, trust your Apple ID under <b>Settings › General › VPN &amp; Device Management</b>.</span></li>
+          <li><span>With a free Apple ID, reinstall every 7 days to keep it working.</span></li>
+        </ol>
+        <a class="btn secondary" href="https://github.com/Aidan-APL/rat-attack/releases/latest/download/RatAttack.ipa">Download RatAttack.ipa</a>
+      </div>
+    </div>
+
+    <div style="margin-top:40px">
+      <details><summary>Can I just play it on my computer?</summary><p>Yes. <a href="play/">Play in your browser</a>: WASD to move, mouse to aim, hold the mouse button to fire, Space to dash and Q to switch weapons. Your progress saves in that browser.</p></details>
+      <details><summary>How do I get updates?</summary><p>Download the newest file from this page and install it over the old one. Your robots, cases and progress stay on your phone.</p></details>
+      <details><summary>Is it free? Are there ads or in-app purchases?</summary><p>It's completely free, with no ads and nothing to buy. Everything in the cases is unlocked with scrap and bolts you earn by playing.</p></details>
+      <details><summary>Why is the Android file from GitHub?</summary><p>Each version is built automatically from the source code on GitHub and published under <a href="https://github.com/Aidan-APL/rat-attack/releases">Releases</a>, so the download buttons always give you the newest version.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="pixel" style="font-size:11px">RAT-ATTACK</span>
+    <span>Made by Aidan · <a href="https://github.com/Aidan-APL/rat-attack">Source on GitHub</a> · <a href="https://github.com/Aidan-APL/rat-attack/releases">All versions</a></span>
+  </div>
+</footer>
+
+</body>
+</html>
