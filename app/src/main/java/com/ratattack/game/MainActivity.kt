@@ -76,7 +76,7 @@ class MainActivity : Activity() {
     override fun onBackPressed() {
         // Back pauses a run and returns to the title screen from menus. On the title screen it leaves the app.
         web.evaluateJavascript(
-            "(function(){try{if(state==='title')return 'n';if(state==='play'){state='pause';return 'y'}" +
+            "(function(){try{if(typeof conf!=='undefined'&&conf){conf=null;return 'y'}if(state==='title')return 'n';if(state==='play'){state='pause';return 'y'}" +
                 "if(['robots','settings','daily','wardrobe','pets','stats','cases','caseview','diffsel','level'].includes(state)){state='title';return 'y'}" +
                 "return 'y'}catch(e){return 'n'}})()"
         ) { handled ->
