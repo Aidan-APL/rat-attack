@@ -23,6 +23,7 @@
 - 16 robots, 21 pets, and 124 cosmetics (paints, hats, sprays, trails, weapon skins)
 - 6 kinds of case with Common → Mythical rarities, shiny robots and case keys
 - Normal, Hard and Nightmare difficulty, plus a daily challenge
+- Mech suit power-up and weather rooms (night, storm, rain, snow, fog)
 - Original chiptune music and sound effects
 - Robot mastery with a gold look at mastery 10
 - A unique ultimate ability for every robot
